@@ -51,15 +51,15 @@ export default function CoverDrop() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex w-full grow items-center justify-center gap-10 select-none">
-        <ul aria-label="Photos" className="flex flex-col gap-2.5">
+      <div className="flex w-full grow flex-col-reverse items-center justify-center gap-5 select-none sm:flex-row sm:gap-10">
+        <ul aria-label="Photos" className="grid w-full max-w-72 grid-cols-4 gap-2.5 sm:w-auto sm:grid-cols-1">
           {PHOTOS.map((photo) => (
             <li
               key={photo.id}
               ref={(el) => {
                 slotRefs.current[photo.id] = el;
               }}
-              className="relative size-16 rounded-xl bg-muted shadow-[inset_0_1px_2px_rgb(0_0_0/0.08)]"
+              className="relative aspect-square rounded-xl sm:size-16 bg-muted shadow-[inset_0_1px_2px_rgb(0_0_0/0.08)]"
             >
               <Thumbnail
                 photo={photo}
@@ -77,7 +77,7 @@ export default function CoverDrop() {
           ))}
         </ul>
 
-        <div className="flex flex-col gap-3">
+        <div className="flex w-full max-w-72 flex-col gap-3">
           <span className="text-xs font-medium text-muted-foreground">
             Cover
           </span>

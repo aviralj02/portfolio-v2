@@ -19,7 +19,7 @@ type Props = {
 
 export function Cover({ ref, photo, over, onRemove }: Props) {
   return (
-    <div ref={ref} className="relative h-48 w-72">
+    <div ref={ref} className="relative aspect-3/2 w-full">
       <motion.div
         animate={{ scale: over ? 1.03 : 1 }}
         transition={{ duration: 0.25, ease: EASE_OUT }}
@@ -57,7 +57,7 @@ export function Cover({ ref, photo, over, onRemove }: Props) {
               exit={{ opacity: 0, scale: 0.6, transition: { duration: 0.1 } }}
               whileTap={{ scale: 0.9 }}
               onClick={onRemove}
-              className="absolute top-2.5 right-2.5 grid size-7 cursor-pointer place-items-center rounded-full bg-black/45 text-white backdrop-blur-md transition-colors duration-150 outline-none hover:bg-black/60 focus-visible:ring-2 focus-visible:ring-white/60"
+              className="absolute top-2.5 right-2.5 grid size-7 cursor-pointer place-items-center rounded-full after:absolute after:-inset-2 bg-black/45 text-white backdrop-blur-md transition-colors duration-150 outline-none hover:bg-black/60 focus-visible:ring-2 focus-visible:ring-white/60"
             >
               <X className="size-3.5" strokeWidth={2.5} />
             </motion.button>
