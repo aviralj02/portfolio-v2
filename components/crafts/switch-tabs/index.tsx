@@ -47,7 +47,8 @@ export default function SwitchTabs() {
   const [active, setActive] = useState(0);
   const [direction, setDirection] = useState(1);
   const [enterFrom, setEnterFrom] = useState(1);
-  const [hovered, setHovered] = useState<number | null>(null);
+  // The tab being pointed at, by mouse or keyboard focus: the pill leans to it.
+  const [target, setTarget] = useState<number | null>(null);
   const [slow, setSlow] = useState(false);
   const [labelWidths, setLabelWidths] = useState<Array<number> | null>(null);
   const buttonsRef = useRef<Array<HTMLButtonElement | null>>([]);
@@ -66,7 +67,7 @@ export default function SwitchTabs() {
   );
   const pillX = widths.slice(0, active).reduce((sum, w) => sum + w, 0);
   const lean =
-    hovered === null || hovered === active ? 0 : Math.sign(hovered - active);
+    target === null || target === active ? 0 : Math.sign(target - active);
   const total = widths.reduce((sum, w) => sum + w, 0);
   const pillLeft = PAD + pillX - (lean < 0 ? STRETCH : 0);
   const pillRight =
@@ -84,24 +85,31 @@ export default function SwitchTabs() {
     setActive(i);
   };
 
+  const leanTo = (i: number) => {
+    setTarget(i);
+    if (i !== active) setDirection(Math.sign(i - active));
+  };
+
+  // Arrows only move focus, so the pill can lean before Enter or Space selects.
   const handleKeyDown = (e: KeyboardEvent) => {
     const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (!step) return;
     e.preventDefault();
-    const next = (active + step + TABS.length) % TABS.length;
-    select(next);
+    const from = buttonsRef.current.findIndex((el) => el === e.target);
+    const next = (from + step + TABS.length) % TABS.length;
     buttonsRef.current[next]?.focus();
   };
 
   return (
     <MotionConfig reducedMotion="user" transition={slowed(MOVE, by)}>
-      <div className="flex w-full grow flex-col items-center justify-end gap-8">
+      <div className="flex w-full grow flex-col items-center justify-end gap-8 select-none">
         <div className="flex grow items-center">
           <div
             role="tablist"
             aria-label="Sections"
             onKeyDown={handleKeyDown}
-            onMouseLeave={() => setHovered(null)}
+            onMouseLeave={() => setTarget(null)}
+            onBlur={() => setTarget(null)}
             className={cn(
               "relative flex rounded-full bg-muted p-1 shadow-[inset_0_1px_2px_rgb(0_0_0/0.06)] transition-opacity",
               !labelWidths && "opacity-0",
@@ -136,22 +144,23 @@ export default function SwitchTabs() {
                   }
                   tabIndex={selected ? 0 : -1}
                   onClick={() => select(i)}
-                  onMouseEnter={() => {
-                    setHovered(i);
-                    if (i !== active) setDirection(Math.sign(i - active));
+                  onMouseEnter={() => leanTo(i)}
+                  onFocus={(e) => {
+                    if (e.target.matches(":focus-visible")) leanTo(i);
                   }}
                   initial={false}
                   animate={{ width: widths[i] }}
+                  whileTap="tap"
                   style={colorTiming}
                   className={cn(
                     "relative flex h-10 shrink-0 cursor-pointer items-center rounded-full pl-3 text-sm font-medium outline-none transition-colors [-webkit-tap-highlight-color:transparent] focus-visible:ring-2 focus-visible:ring-foreground/20",
                     selected
                       ? "text-background"
-                      : "text-muted-foreground hover:text-foreground",
+                      : "text-muted-foreground hover:text-foreground focus-visible:text-foreground",
                   )}
                 >
                   <motion.span
-                    whileTap={{ scale: 0.9 }}
+                    variants={{ tap: { scale: 0.9 } }}
                     transition={{ duration: 0.15, ease: "easeOut" }}
                     className="relative grid size-5 place-items-center"
                   >
