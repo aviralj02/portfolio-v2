@@ -40,6 +40,14 @@ const getAccessToken = async () => {
 
   const data = await res.json();
 
+  /* A revoked or expired refresh token would otherwise cache `undefined` and
+     leave the tile offline with no trace of why. */
+  if (!res.ok || !data.access_token) {
+    throw new Error(
+      `Spotify token refresh failed (${res.status}): ${data.error_description ?? data.error ?? "no access token"}`,
+    );
+  }
+
   authToken.accessToken = data.access_token;
   authToken.tokenExpiry = Date.now() + data.expires_in * 1000;
 

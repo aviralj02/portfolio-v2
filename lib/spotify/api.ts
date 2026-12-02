@@ -11,7 +11,7 @@ const readNowPlaying = async (): Promise<SpotifyData> => {
 
     if (
       spotifyResponse.status === 204 ||
-      spotifyResponse.status > 400 ||
+      !spotifyResponse.ok ||
       data.currently_playing_type !== "track"
     ) {
       return { isPlaying: false };
@@ -21,7 +21,8 @@ const readNowPlaying = async (): Promise<SpotifyData> => {
       isPlaying: data.is_playing,
       title: data.item.name,
       album: data.item.album.name,
-      artist: data.item.album.artists
+      // The track's own artists: the album's can be "Various Artists".
+      artist: data.item.artists
         .map((artist: Artist) => artist.name)
         .join(", "),
       albumImageUrl: data.item.album.images[0].url,
