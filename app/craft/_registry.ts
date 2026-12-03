@@ -1,5 +1,14 @@
 export const crafts: Array<Craft> = [
   {
+    slug: "inbox-digest",
+    title: "Inbox Digest",
+    description:
+      "An inbox you triage one message at a time - scroll and the next row opens into a card with its preview and actions while the last one folds back into a row.",
+    sourcePath: "components/crafts/inbox-digest/index.tsx",
+    otherSourcePaths: ["components/crafts/inbox-digest/messages.tsx"],
+    writeupPath: "components/crafts/inbox-digest/writeup.md"
+  },
+  {
     slug: "cover-drop",
     title: "Cover Drop",
     description:

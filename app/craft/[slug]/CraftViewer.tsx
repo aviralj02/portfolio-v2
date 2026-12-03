@@ -23,6 +23,9 @@ type Props = {
 };
 
 const craftComponents = {
+  "inbox-digest": dynamic(() => import("@/components/crafts/inbox-digest"), {
+    ssr: false,
+  }),
   "cover-drop": dynamic(() => import("@/components/crafts/cover-drop"), {
     ssr: false,
   }),
