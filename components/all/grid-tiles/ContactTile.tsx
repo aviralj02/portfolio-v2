@@ -228,7 +228,7 @@ const ContactTile = () => {
               type="submit"
               disabled={status === "sending"}
               className={cn(
-                "group inline-flex h-7 shrink-0 items-center gap-1.5 rounded-lg px-3",
+                "group inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3",
                 "bg-primary text-[12px] font-medium text-primary-foreground",
                 "transition-[opacity,transform] duration-150 active:scale-[0.97]",
                 "hover:opacity-90 disabled:cursor-progress disabled:opacity-70",
