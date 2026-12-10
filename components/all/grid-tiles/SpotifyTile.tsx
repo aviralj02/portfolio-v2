@@ -1,69 +1,59 @@
-import { HeadphoneOffIcon } from "lucide-react";
-
 import SpotifyIcon from "@/components/icons/SpotifyIcon";
 import { fetchSpotifyData } from "@/lib/spotify/api";
 import { cn } from "@/lib/utils";
 
+import TileLabel from "./shared/tile-label";
+import Equalizer from "./spotify-tile/equalizer";
+import Glow from "./spotify-tile/glow";
+import Record from "./spotify-tile/record";
+
 const SpotifyTile = async () => {
-  const currentlyPlaying = await fetchSpotifyData();
+  const { isPlaying, title, artist, albumImageUrl, songUrl } =
+    await fetchSpotifyData();
+
+  const playing = isPlaying && !!title;
 
   return (
     <div
       className={cn(
         "aspect-square lg:order-5 order-7",
-        "flex flex-col bg-card rounded-2xl box-border w-full card-glass"
+        "group relative w-full rounded-2xl overflow-hidden card-template",
       )}
     >
-      <div className="relative rounded-t-2xl h-3/8 w-full">
-        <div
-          className="absolute inset-0 rounded-t-2xl bg-cover bg-no-repeat"
-          style={{
-            opacity: currentlyPlaying.isPlaying ? 0.7 : 1,
-            backgroundColor: currentlyPlaying.isPlaying ? "" : "#1ED760",
-            backgroundImage: currentlyPlaying.isPlaying
-              ? `url(${currentlyPlaying.albumImageUrl})`
-              : "",
-          }}
+      {playing && songUrl && (
+        <a
+          href={songUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`${title} by ${artist}, playing now on Spotify`}
+          className="absolute inset-0 z-10 rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-secondary-text/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         />
+      )}
 
-        <div className="absolute right-3 bottom-2 bg-black w-fit p-[3px] rounded-full z-10">
-          <SpotifyIcon className="w-[6vw] h-[6vw] max-w-8 max-h-8" />
-        </div>
-      </div>
+      <Glow art={playing ? albumImageUrl : undefined} />
+      <Record art={playing ? albumImageUrl : undefined} playing={playing} />
 
-      <div className="flex flex-col grow justify-between px-3 sm:px-5 py-3 sm:py-4">
-        {currentlyPlaying.isPlaying ? (
-          <a
-            className="flex flex-col"
-            target="_blank"
-            rel="noreferrer"
-            href={currentlyPlaying.songUrl}
-          >
-            <h3 className="text-lg sm:text-xl font-semibold leading-tight">
-              {currentlyPlaying.title}
-            </h3>
-            <span className="text-xs sm:text-sm text-muted-foreground leading-tight">
-              {currentlyPlaying.artist}
+      {playing && (
+        <SpotifyIcon className="absolute top-3 right-3 sm:top-4 sm:right-4 size-4 sm:size-5 pointer-events-none" />
+      )}
+
+      {/* No badge and no arrow: the spinning record already says "playing",
+          and the equalizer beside the artist keeps the live cue. */}
+      {playing ? (
+        <TileLabel
+          title={title!}
+          description={
+            <span className="flex items-center gap-1.5">
+              <Equalizer />
+              <span className="truncate">{artist}</span>
             </span>
-          </a>
-        ) : (
-          <div className="flex items-center gap-4">
-            <span className="text-sm sm:text-lg text text-muted-foreground font-mono font-semibold">
-              Offline
-            </span>
-            <HeadphoneOffIcon className="w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground" />
-          </div>
-        )}
-
-        {currentlyPlaying.isPlaying ? (
-          <div className="flex gap-1 self-end">
-            <div className="animate-quiet w-[3px] sm:h-6 h-4 bg-secondary-text rounded-full" />
-            <div className="animate-loud w-[3px] sm:h-6 h-4 bg-secondary-text rounded-full" />
-            <div className="animate-decent w-[3px] sm:h-6 h-4 bg-secondary-text rounded-full" />
-            <div className="hidden sm:inline-block animate-quiet w-[3px] sm:h-6 h-4 bg-secondary-text rounded-full" />
-          </div>
-        ) : null}
-      </div>
+          }
+          arrow={false}
+          clampTitle
+        />
+      ) : (
+        <TileLabel title="Not listening right now" arrow={false} />
+      )}
     </div>
   );
 };
