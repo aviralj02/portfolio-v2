@@ -61,9 +61,12 @@ export const getNowPlaying = async () => {
     headers: {
       Authorization: `Bearer ${access_token}`,
     },
-    next: {
-      revalidate: 30,
-    },
+
+    /**
+     * Freshness is handled in `api.ts`. A data-cache entry here would hand
+     * the poller a track up to 30 seconds old.
+     */
+    cache: "no-store",
   });
 
   /* Nothing playing is a 204 with an empty body, so parsing unconditionally
