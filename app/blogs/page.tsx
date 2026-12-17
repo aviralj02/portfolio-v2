@@ -5,6 +5,8 @@ import { archiveSpan } from "@/lib/blogs";
 import getBlogs from "@/lib/utils/get-blogs";
 import getSocials from "@/lib/utils/get-socials";
 
+export const revalidate = 86400;
+
 const Blogs = async (): Promise<React.JSX.Element> => {
   const [blogsData, socials] = await Promise.all([getBlogs(), getSocials()]);
 

@@ -7,6 +7,8 @@ import getCraftsMedia from "@/lib/utils/get-crafts-media";
 
 import { crafts } from "./_registry";
 
+export const revalidate = 86400;
+
 const Crafts = async (): Promise<React.JSX.Element> => {
   const media = await getCraftsMedia();
 
