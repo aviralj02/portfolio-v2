@@ -44,7 +44,8 @@ const readNowPlaying = async (): Promise<SpotifyData> => {
       artist: data.item.artists
         .map((artist: Artist) => artist.name)
         .join(", "),
-      albumImageUrl: data.item.album.images[0].url,
+      albumImageUrl: (data.item.album.images[1] ?? data.item.album.images[0])
+        ?.url,
       songUrl: data.item.external_urls.spotify,
     };
 
