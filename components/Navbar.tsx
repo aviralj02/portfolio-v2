@@ -54,7 +54,7 @@ const Navbar = () => {
               return (
                 <motion.li
                   key={link.label}
-                  className="relative py-1.5 px-5"
+                  className="relative"
                   onHoverStart={
                     active ? () => setActiveTabHovered(true) : undefined
                   }
@@ -68,7 +68,7 @@ const Navbar = () => {
                       active ? (nested ? "true" : "page") : undefined
                     }
                     className={cn(
-                      "text-sm font-medium transition-colors duration-200 relative z-10 flex items-center gap-1.5",
+                      "text-sm font-medium transition-colors duration-200 relative z-10 flex items-center gap-1.5 py-1.5 px-5 rounded-full",
                       !active
                         ? "text-primary/60 hover:text-primary"
                         : "text-primary"
