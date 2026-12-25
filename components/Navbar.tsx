@@ -69,6 +69,7 @@ const Navbar = () => {
                     }
                     className={cn(
                       "text-sm font-medium transition-colors duration-200 relative z-10 flex items-center gap-1.5 py-1.5 px-5 rounded-full",
+                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/30",
                       !active
                         ? "text-primary/60 hover:text-primary"
                         : "text-primary"
