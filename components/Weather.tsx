@@ -132,7 +132,7 @@ const Weather = (): React.JSX.Element => {
                   ? { duration: 0 }
                   : { type: "spring", stiffness: 400, damping: 30 }
               }
-              className="ml-1.5 mr-3.5 flex items-center gap-1.5 border-l border-primary/15 pl-3 text-sm font-medium text-primary/70 transition-colors duration-200 hover:text-primary"
+              className="relative ml-1.5 mr-3.5 flex items-center gap-1.5 pl-3 text-sm before:absolute before:left-0 before:top-1/2 before:h-3.5 before:w-[1.5px] before:-translate-y-1/2 before:rounded-full before:bg-primary/15 font-medium text-primary/70 transition-colors duration-200 hover:text-primary"
             >
               <condition.Icon aria-hidden className="relative z-10 size-4 shrink-0" />
               <span className="relative z-10 tabular-nums">{reading.temp}°</span>
